@@ -10,6 +10,22 @@
 <body>
   <main>
     <h1>Tic Tac Toe</h1>
+
+    <form id="setup" class="setup">
+      <div class="field">
+        <label for="player-one">Player X</label>
+        <input type="text" id="player-one" name="player_one" maxlength="16" placeholder="Player 1" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="player-two">Player O</label>
+        <input type="text" id="player-two" name="player_two" maxlength="16" placeholder="Player 2" autocomplete="off">
+      </div>
+      <button type="submit" id="start">Start game</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div id="board" class="board" role="group" aria-label="Game board"></div>
   </main>
 </body>
 </html>

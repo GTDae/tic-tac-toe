@@ -98,3 +98,40 @@ const Game = (function () {
 
   return { start, playRound, getCurrentPlayer, getResult, isOver };
 })();
+
+// ---------- Display ----------
+// The only part of the program that touches the page. It never decides
+// anything about the game. It asks Game and Gameboard, then draws the answer.
+
+const Display = (function () {
+  const boardElement = document.querySelector("#board");
+  const statusElement = document.querySelector("#status");
+
+  const describeSquare = (index, mark) => {
+    const row = Math.floor(index / 3) + 1;
+    const column = (index % 3) + 1;
+    return `Row ${row}, column ${column}, ${mark ?? "empty"}`;
+  };
+
+  // Redraws all nine squares from the board array.
+  const render = () => {
+    const squares = Gameboard.getSquares();
+    const result = Game.getResult();
+
+    const buttons = squares.map((mark, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.classList.add("square");
+      button.dataset.index = index;
+      button.textContent = mark ?? "";
+      button.setAttribute("aria-label", describeSquare(index, mark));
+      return button;
+    });
+
+    boardElement.replaceChildren(...buttons);
+  };
+
+  return { render };
+})();
+
+Display.render();
