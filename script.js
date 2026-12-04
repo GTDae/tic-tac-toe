@@ -131,6 +131,16 @@ const Display = (function () {
     boardElement.replaceChildren(...buttons);
   };
 
+  // One listener for all nine squares. The square says which index it is,
+  // Game decides whether the move is allowed, and the board is redrawn.
+  boardElement.addEventListener("click", (event) => {
+    const square = event.target.closest(".square");
+    if (!square) return;
+
+    const played = Game.playRound(Number(square.dataset.index));
+    if (played) render();
+  });
+
   return { render };
 })();
 
