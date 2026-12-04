@@ -2,6 +2,8 @@
 
 The Tic Tac Toe project from [The Odin Project](https://www.theodinproject.com/lessons/node-path-javascript-tic-tac-toe), JavaScript course. Two players on one screen.
 
+![The Tic Tac Toe board](docs/screenshot.jpg)
+
 **Live:** https://gtdae.github.io/tic-tac-toe/
 
 ## The point of the project
