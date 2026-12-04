@@ -106,6 +106,9 @@ const Game = (function () {
 const Display = (function () {
   const boardElement = document.querySelector("#board");
   const statusElement = document.querySelector("#status");
+  const setupForm = document.querySelector("#setup");
+  const startButton = document.querySelector("#start");
+  let started = false;
 
   const describeSquare = (index, mark) => {
     const row = Math.floor(index / 3) + 1;
@@ -125,11 +128,41 @@ const Display = (function () {
       button.dataset.index = index;
       button.textContent = mark ?? "";
       button.setAttribute("aria-label", describeSquare(index, mark));
+      // A square cannot be played before the game starts, once it is taken,
+      // or after the game ends.
+      button.disabled = !started || mark !== null || Game.isOver();
+      if (result?.line?.includes(index)) button.classList.add("winning");
       return button;
     });
 
     boardElement.replaceChildren(...buttons);
+    renderStatus();
   };
+
+  const renderStatus = () => {
+    const result = Game.getResult();
+    if (!started) {
+      statusElement.textContent = "Enter your names and press Start game.";
+    } else if (result === null) {
+      const player = Game.getCurrentPlayer();
+      statusElement.textContent = `${player.name}, your turn (${player.marker})`;
+    } else if (result.winner) {
+      statusElement.textContent = `${result.winner.name} wins!`;
+    } else {
+      statusElement.textContent = "It's a tie.";
+    }
+    statusElement.classList.toggle("finished", result !== null);
+  };
+
+  // The same button starts the first game and restarts every later one.
+  setupForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const names = new FormData(setupForm);
+    Game.start(names.get("player_one").trim(), names.get("player_two").trim());
+    started = true;
+    startButton.textContent = "Restart game";
+    render();
+  });
 
   // One listener for all nine squares. The square says which index it is,
   // Game decides whether the move is allowed, and the board is redrawn.
