@@ -1,1 +1,92 @@
-/* Styles come in a later step. */
+/* GTHD colours. No Flare Amber. */
+:root {
+  --ink: #060a0c;
+  --panel: #0d1517;
+  --line: #1d2b2f;
+  --text: #d7e3e0;
+  --muted: #8aa39d;
+  --green: #3dff8f;
+  --square: min(7.5rem, 27vw);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+  background: var(--ink);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+button, input { font: inherit; color: inherit; }
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+h1 { color: var(--green); }
+
+.setup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: end;
+  gap: 1rem;
+}
+
+.field { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.85rem; }
+
+.field input {
+  width: 11rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+#start {
+  padding: 0.5rem 1.25rem;
+  background: var(--green);
+  color: var(--ink);
+  border: none;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.status { min-height: 1.5em; font-size: 1.15rem; color: var(--muted); }
+.status.finished { color: var(--green); font-weight: 700; }
+
+/* Three equal columns. The 2px gaps show the board's background through
+   them, which draws the grid lines without any borders. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, var(--square));
+  grid-auto-rows: var(--square);
+  gap: 2px;
+  background: var(--line);
+  border: 2px solid var(--line);
+}
+
+.square {
+  background: var(--panel);
+  border: none;
+  font-size: calc(var(--square) * 0.55);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.square:hover:not(:disabled) { background: #14262a; }
+
+/* A disabled button is greyed out by the browser. Keep the marks readable. */
+.square:disabled { color: var(--text); cursor: default; }
+.square.winning { background: var(--green); color: var(--ink); }
